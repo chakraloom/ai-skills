@@ -1,0 +1,41 @@
+{
+  "id": "system",
+  "label": "System",
+  "order": 2,
+  "description": "Segoe UI and Consolas, no embedded fonts",
+  "fonts": {
+    "display": "\"Segoe UI Variable Display\", \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Noto Sans\", Roboto, sans-serif",
+    "body": "\"Segoe UI Variable Text\", \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Noto Sans\", Roboto, sans-serif",
+    "ui": "\"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Noto Sans\", Roboto, sans-serif",
+    "mono": "Consolas, \"SF Mono\", ui-monospace, Menlo, \"DejaVu Sans Mono\", \"Liberation Mono\", monospace"
+  },
+  "faces": [],
+  "tokens": {
+    "title": "40px",
+    "h2": "29px",
+    "h3": "20px",
+    "h4": "16px",
+    "lead": "18px",
+    "body": "17px",
+    "small": "14px",
+    "nav": "14px",
+    "diagram-title": "15px",
+    "diagram": "14px",
+    "diagram-small": "13px",
+    "badge": "12px",
+    "table": "15px",
+    "code": "14px",
+    "payload": "13px",
+    "inline-code": "0.9em",
+    "title-weight": "700",
+    "heading-weight": "600",
+    "label-weight": "500",
+    "strong-weight": "600",
+    "body-leading": "1.65",
+    "heading-leading": "1.22",
+    "code-leading": "1.55",
+    "title-tracking": "-0.018em",
+    "heading-tracking": "-0.01em",
+    "measure": "68ch"
+  }
+}

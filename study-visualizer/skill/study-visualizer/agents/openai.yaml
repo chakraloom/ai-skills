@@ -1,0 +1,8 @@
+interface:
+  display_name: "Study Visualizer"
+  short_description: "Detailed technical docs with animated, clickable diagrams"
+  brand_color: "#1F4FBF"
+  default_prompt: "Use $study-visualizer to build a detailed technical document with diagrams about "
+
+policy:
+  allow_implicit_invocation: true

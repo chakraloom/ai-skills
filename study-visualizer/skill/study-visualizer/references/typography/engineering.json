@@ -1,0 +1,77 @@
+{
+  "id": "engineering",
+  "label": "Engineering",
+  "order": 1,
+  "description": "IBM Plex Sans, Inter and JetBrains Mono",
+  "fonts": {
+    "display": "\"IBM Plex Sans\", \"Segoe UI Variable Text\", \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Noto Sans\", Roboto, sans-serif",
+    "body": "Inter, \"Segoe UI Variable Text\", \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Noto Sans\", Roboto, sans-serif",
+    "ui": "Inter, \"Segoe UI Variable Text\", \"Segoe UI\", -apple-system, BlinkMacSystemFont, \"Helvetica Neue\", \"Noto Sans\", Roboto, sans-serif",
+    "mono": "\"JetBrains Mono\", Consolas, \"SF Mono\", ui-monospace, Menlo, \"DejaVu Sans Mono\", \"Liberation Mono\", monospace"
+  },
+  "faces": [
+    {
+      "family": "IBM Plex Sans",
+      "weight": 600,
+      "file": "ibm-plex-sans/600.woff2"
+    },
+    {
+      "family": "IBM Plex Sans",
+      "weight": 700,
+      "file": "ibm-plex-sans/700.woff2"
+    },
+    {
+      "family": "Inter",
+      "weight": 400,
+      "file": "inter/400.woff2"
+    },
+    {
+      "family": "Inter",
+      "weight": 500,
+      "file": "inter/500.woff2"
+    },
+    {
+      "family": "Inter",
+      "weight": 600,
+      "file": "inter/600.woff2"
+    },
+    {
+      "family": "JetBrains Mono",
+      "weight": 400,
+      "file": "jetbrains-mono/400.woff2"
+    },
+    {
+      "family": "JetBrains Mono",
+      "weight": 600,
+      "file": "jetbrains-mono/600.woff2"
+    }
+  ],
+  "tokens": {
+    "title": "40px",
+    "h2": "29px",
+    "h3": "20px",
+    "h4": "16px",
+    "lead": "18px",
+    "body": "17px",
+    "small": "14px",
+    "nav": "14px",
+    "diagram-title": "15px",
+    "diagram": "14px",
+    "diagram-small": "13px",
+    "badge": "12px",
+    "table": "15px",
+    "code": "14px",
+    "payload": "13px",
+    "inline-code": "0.9em",
+    "title-weight": "700",
+    "heading-weight": "600",
+    "label-weight": "500",
+    "strong-weight": "600",
+    "body-leading": "1.65",
+    "heading-leading": "1.22",
+    "code-leading": "1.55",
+    "title-tracking": "-0.018em",
+    "heading-tracking": "-0.01em",
+    "measure": "64ch"
+  }
+}
