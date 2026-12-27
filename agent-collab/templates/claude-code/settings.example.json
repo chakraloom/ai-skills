@@ -1,0 +1,20 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(collab *)",
+      "Bash(pytest *)",
+      "Bash(git status)",
+      "Bash(git diff *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(docker *)",
+      "Bash(collab revoke *)"
+    ],
+    "deny": [
+      "Bash(rm -rf *)",
+      "Read(.env*)",
+      "Read(**/keys/*)"
+    ]
+  }
+}

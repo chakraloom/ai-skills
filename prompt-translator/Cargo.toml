@@ -1,0 +1,20 @@
+[package]
+name = "prompt-translator"
+version = "0.2.0"
+edition = "2021"
+license = "MIT"
+description = "Asks before a coding agent guesses, in two narrow cases. No model calls."
+
+[lib]
+name = "prompt_translator"
+
+[dependencies]
+regex-lite = "0.1"
+serde_json = "1"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "unwind"
+strip = true

@@ -1,0 +1,38 @@
+name: prompt-translator release
+
+# Push a tag such as prompt-translator-v0.1.0 to test, build and publish the zip.
+on:
+  push:
+    tags: ["prompt-translator-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+        working-directory: prompt-translator
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check that the tag matches the version
+        run: grep -qx "version = \"${GITHUB_REF_NAME#prompt-translator-v}\"" Cargo.toml
+      - name: Test
+        run: cargo test --release --locked
+      - name: Package
+        run: python scripts/package.py
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # Replaces the files if this version was published before.
+        run: >
+          gh release upload "$GITHUB_REF_NAME" ../dist/*.zip ../dist/*.sha256
+          --repo "$GITHUB_REPOSITORY" --clobber
+          || gh release create "$GITHUB_REF_NAME" ../dist/*.zip ../dist/*.sha256
+          --repo "$GITHUB_REPOSITORY" --verify-tag
+          --title "Prompt Translator ${GITHUB_REF_NAME#prompt-translator-v}"
+          --notes "Windows download for Claude Code, OpenAI Codex and Antigravity. Unzip it and follow INSTALL.md."

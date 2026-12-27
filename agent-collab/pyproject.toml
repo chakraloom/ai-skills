@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-collab-protocol"
+version = "1.2.0"
+description = "Vendor-agnostic Redis Streams collaboration protocol and skill for local multi-agent coding setups."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+dependencies = [
+    "redis>=5.0.0",
+    "PyNaCl>=1.5.0",
+    "pydantic>=2.6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "fakeredis>=2.21.0",
+]
+
+[project.scripts]
+collab = "agent_collab.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

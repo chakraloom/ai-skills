@@ -1,0 +1,29 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${PLUGIN_ROOT}/bin/prompt-translator.exe\" hook codex prompt",
+            "commandWindows": "cmd /d /c \"${PLUGIN_ROOT}\\bin\\prompt-translator.exe\" hook codex prompt",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|apply_patch|request_user_input",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${PLUGIN_ROOT}/bin/prompt-translator.exe\" hook codex tool",
+            "commandWindows": "cmd /d /c \"${PLUGIN_ROOT}\\bin\\prompt-translator.exe\" hook codex tool",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

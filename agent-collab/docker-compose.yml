@@ -1,0 +1,76 @@
+services:
+  bootstrap:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    command: python docker/bootstrap.py
+    environment:
+      AGENT_COLLAB_HOME: /state
+      AGENT_COLLAB_PROJECT: ${AGENT_COLLAB_PROJECT:-demo}
+      AGENT_COLLAB_MODE: ${AGENT_COLLAB_MODE:-roles}
+      AGENT_COLLAB_INBOX_MODE: ${AGENT_COLLAB_INBOX_MODE:-legacy}
+    volumes:
+      - ./docker/runtime:/state
+
+  redis:
+    image: redis:7-alpine
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    # A22/A23: cap any single bulk value at 1mb (Redis minimum; the bridge caps envelopes at 64 KiB),
+    # bound per-client query buffers, and cap memory with noeviction so a flood fails writes
+    # instead of silently evicting unread messages.
+    command:
+      - redis-server
+      - --aclfile
+      - /state/users.acl
+      # Durable storage: every write is logged (fsync each second, so a power cut loses at most
+      # about a second) and the log is compacted with a binary snapshot. Data lives in redis_data.
+      - --appendonly
+      - "yes"
+      - --appendfsync
+      - everysec
+      - --aof-use-rdb-preamble
+      - "yes"
+      - --save
+      - "60"
+      - "1"
+      - --proto-max-bulk-len
+      - 1mb
+      - --client-query-buffer-limit
+      - 4mb
+      - --maxmemory
+      - 256mb
+      - --maxmemory-policy
+      - noeviction
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - ./docker/runtime:/state:ro
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli ping 2>&1 | grep -Eq 'PONG|NOAUTH'"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  demo:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    depends_on:
+      redis:
+        condition: service_healthy
+    command: python docker/demo.py
+    environment:
+      AGENT_COLLAB_HOME: /state
+      AGENT_COLLAB_PROJECT: ${AGENT_COLLAB_PROJECT:-demo}
+      AGENT_COLLAB_MODE: ${AGENT_COLLAB_MODE:-roles}
+      AGENT_COLLAB_INBOX_MODE: ${AGENT_COLLAB_INBOX_MODE:-legacy}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+    volumes:
+      - ./docker/runtime:/state
+
+volumes:
+  redis_data:

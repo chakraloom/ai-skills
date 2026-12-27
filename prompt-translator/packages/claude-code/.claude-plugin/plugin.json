@@ -1,0 +1,6 @@
+{
+  "name": "prompt-translator",
+  "version": "0.2.0",
+  "description": "Asks before guessing in two cases: a prompt like \"fix bug\", or a change that could go in the frontend or the backend. Never changes your prompt.",
+  "license": "MIT"
+}

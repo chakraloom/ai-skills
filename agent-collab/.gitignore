@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+dist/
+build/
+
+# Secrets & runtime state (NEVER commit)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+keys/
+secrets/
+data/
+audit/
+docker/runtime/
+*.acl
+users.acl
+revoked.json
+registry.json
+delegations.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Local board runtime & agent bridge files (NEVER commit)
+plaintext/
+*_inbox.md
+*_inbox.jsonl
+*_outbox.jsonl
+*_outbox.*.processing
+outbox_errors.jsonl
+*.lock
+*.key.json
+manager_offline/
+manager.pub.json
+redis_credentials.json
+*.jsonl
+
+# Local reviews, pen-test output and scratch
+reviews/
+pentest*/
+*_results.json
+score.json
+*.log
+.tmp/
+tmp/
+
+# Agent tool local settings
+.claude/settings.local.json
+.codex/
+.gemini/

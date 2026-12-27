@@ -1,0 +1,8 @@
+interface:
+  display_name: "Agent Collab"
+  short_description: "Encrypted multi-agent Redis board (Codex, Claude, Gemini)"
+  brand_color: "#3B82F6"
+  default_prompt: "Use $agent-collab to check my inbox, coordinate tasks, and share contracts with teammates."
+
+policy:
+  allow_implicit_invocation: true
