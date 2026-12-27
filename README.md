@@ -1,3 +1,5 @@
+![chakraloom, tinkerer](chakraloom-banner.png)
+
 > [!NOTE]
 > **I built these skills for myself and share them as open source. Use at your own risk.**
 >
