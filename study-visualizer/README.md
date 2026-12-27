@@ -47,23 +47,51 @@ Then start a new session.
 
 ## Use
 
-A short request is enough:
+A short request is enough. Type one of these in your agent's chat:
 
-- "study PostgreSQL MVCC"
-- "explain SAML login in depth"
-- "document how our payment module works" (run it in that project)
+| To learn about | Try |
+|---|---|
+| Distributed systems | `study Raft` |
+| Databases | `study PostgreSQL MVCC` |
+| Login and security | `explain SAML login in depth` |
+| Networking | `study the TLS 1.3 handshake` |
+| Architecture patterns | `explain the saga pattern with failure cases` |
+| AI systems | `study how an AI agent uses tools` |
+| Your own code (run it in that project) | `document how our payment module works` |
+
+In Claude Code you can also call the skill by name and choose the folder:
+
+```text
+/study-visualizer Kafka consumer groups --out-dir docs/kafka
+```
+
+After the document is built, keep going in the same chat:
+
+- `add a scenario where the leader crashes after replicating to one node`
+- `explain step S4 in more detail`
+- `add how our team configures this, from docs/setup.md`
 
 Expect one topic to take several minutes and a lot of tokens, because the agent reads sources, writes the content and then reviews it. One test run took about 12 minutes and 260,000 tokens.
 
 In the page, the controls are at the top right: diagram key, fonts, light and dark. While the workflow is on screen, Space plays, the arrow keys step, and L switches the view.
 
-To correct something, tell the agent or edit the JSON file, then build again:
+### Build commands
+
+The agent runs these for you. Use them yourself if you edit the JSON file by hand. Run them in this folder, with the path to your own file:
 
 ```powershell
-python skill/study-visualizer/scripts/compile_study_pack.py path/to/topic.study.json
-```
+# Build the page and the Markdown file again
+python skill/study-visualizer/scripts/compile_study_pack.py study-packs/raft/raft.study.json
 
-Add `--system-fonts` for a page of about 180 to 280 KB instead of 650 to 750 KB.
+# Only check the file, write nothing
+python skill/study-visualizer/scripts/compile_study_pack.py study-packs/raft/raft.study.json --validate-only
+
+# List the statements that a person should check
+python skill/study-visualizer/scripts/compile_study_pack.py study-packs/raft/raft.study.json --review
+
+# Smaller page without embedded fonts: about 180 to 280 KB instead of 650 to 750 KB
+python skill/study-visualizer/scripts/compile_study_pack.py study-packs/raft/raft.study.json --system-fonts
+```
 
 ## What is checked, and what is not
 
