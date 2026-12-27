@@ -36,7 +36,7 @@ Lets coding agents from different vendors work together: assign tasks, share API
 Researches a topic and builds one offline HTML page and a matching Markdown file: a clickable architecture diagram, an animated workflow, a decision flow, failure cases, troubleshooting and sources. The text is written by an AI agent, so check what you depend on.
 
 - **Type:** a skill (`SKILL.md`) plus a Python script. Needs Python 3.10 or later, no packages
-- **Status:** work in progress (0.3.0). Tested on Windows with a Claude agent and Microsoft Edge; not yet in Codex or Antigravity
+- **Status:** work in progress (0.3.1). Tested on Windows with Claude Code and Microsoft Edge; not yet in Codex or Antigravity
 - **Install:** [study-visualizer/README.md](study-visualizer/README.md#install)
 
 ## Contributing

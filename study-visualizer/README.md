@@ -97,12 +97,11 @@ python skill/study-visualizer/scripts/compile_study_pack.py study-packs/raft/raf
 
 The build checks the structure: references, the order of checks, state from step to step, and vote counts. It cannot tell whether a statement is true. The agent has to review its own text, and the result is printed at the end of each document, with the points that are still open.
 
-Tested on Windows with Microsoft Edge, on four topics: Raft, Kerberos, SAML and PostgreSQL MVCC. Not tested:
+Tested on Windows with Claude Code and Microsoft Edge, on five topics: Raft, Kerberos, SAML, PostgreSQL MVCC and RSA. Not tested:
 
 - Firefox, Safari and screen readers
-- the skill installed in an agent's skills folder. In the test runs a Claude agent was pointed at the folder
 - Codex and Antigravity
-- the commands in those four documents, against real systems
+- the commands in the first four documents, against real systems. The RSA commands were run with OpenSSL
 
 ## Fonts
 

@@ -617,7 +617,7 @@ def main() -> int:
     references = Path(__file__).resolve().parent.parent / "references"
     themes, theme_errors = load_themes(references / "themes")
     presets, type_errors = load_typography(references, embed=not args.system_fonts)
-    report = validate(pack, draft=args.draft)
+    report = validate(pack, draft=args.draft or args.review)  # --review comes before the review exists
     errors = report.errors + theme_errors + type_errors
     meta = pack.get("meta") if isinstance(pack, dict) and isinstance(pack.get("meta"), dict) else {}
     default_theme = args.theme or meta.get("theme") or (themes[0]["id"] if themes else "")

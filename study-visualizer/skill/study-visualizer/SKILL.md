@@ -12,7 +12,7 @@ description: >-
 argument-hint: "<topic> [--out-dir path]"
 license: MIT
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   audience: "working-engineer-architect"
 ---
 
